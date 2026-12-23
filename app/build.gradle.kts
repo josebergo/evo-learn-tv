@@ -15,8 +15,8 @@ android {
         versionCode = 8
         versionName = "1.5.2"
 
-        // Vosk 实时英文识别：只保留主流电视盒子(arm64)与模拟器(x86_64)架构，控制APK体积
-        ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
+        // Vosk 实时英文识别：覆盖 32 位老电视盒子(armeabi-v7a)、主流 arm64 盒子与模拟器(x86_64)
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
 
         // 内置默认远程配置地址（第2优先级）。部署 server/config.json 后改成你的地址，
         // 也可不改——在应用「家长设置 → 修改配置地址」里输入即可（第1优先级）。
@@ -24,6 +24,16 @@ android {
             "String", "DEFAULT_CONFIG_URL",
             "\"https://raw.githubusercontent.com/yourname/evo-learn-tv/main/server/config.json\""
         )
+    }
+
+    // 按 ABI 拆出独立 APK：32 位电视只需下载对应包，同时保留含全部架构的通用包
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("arm64-v8a", "armeabi-v7a", "x86_64")
+            isUniversalApk = true
+        }
     }
 
     buildTypes {

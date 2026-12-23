@@ -22,11 +22,11 @@ jobs:
         with:
           gradle-version: '8.11.1'
 
-      - name: Build debug APK
+      - name: Build debug APKs (32/64-bit)
         run: gradle assembleDebug --no-daemon
 
-      - name: Upload APK
+      - name: Upload APKs
         uses: actions/upload-artifact@v4
         with:
-          name: EvoKids-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: EvoKids-debug-apks
+          path: app/build/outputs/apk/debug/*.apk
